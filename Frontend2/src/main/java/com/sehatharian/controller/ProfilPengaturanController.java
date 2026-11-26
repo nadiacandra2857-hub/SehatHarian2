@@ -12,6 +12,14 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.shape.Circle;
+import javafx.stage.FileChooser;
+import java.io.File;
+import java.io.FileInputStream;
+import java.util.Base64;
+
 
 import java.sql.SQLException;
 
@@ -34,6 +42,10 @@ public class ProfilPengaturanController implements AutoCloseable {
     @FXML private TextField txtWaktuLuang;
     @FXML private ComboBox<String> comboGolonganUsia;
     @FXML private ComboBox<String> comboGolonganKesibukan;
+    @FXML private ImageView avatarPreview;
+    @FXML private ComboBox<String> comboTema;
+    private String fotoProfilData = null;
+
 
     @FXML private Label labelJdbcUrl;
     @FXML private Label labelDbStatus;
@@ -55,6 +67,13 @@ public class ProfilPengaturanController implements AutoCloseable {
             "Lansia (≥ 60 Tahun)"
         ));
 
+                if (comboTema != null) {
+            comboTema.setItems(FXCollections.observableArrayList(
+                "Mode Terang",
+                "Mode Gelap"
+            ));
+        }
+
         comboGolonganKesibukan.setItems(FXCollections.observableArrayList(
             "Di Luar Rumah",
             "Di Dalam Rumah"
@@ -75,6 +94,23 @@ public class ProfilPengaturanController implements AutoCloseable {
             datePickerTanggalLahir.setValue(penggunaAktif.getTanggalLahir());
         }
         txtWaktuLuang.setText(String.valueOf(penggunaAktif.getWaktuLuangMenit()));
+        if (comboTema != null) {
+            if ("gelap".equalsIgnoreCase(penggunaAktif.getTema())) {
+                comboTema.setValue("Mode Gelap");
+            } else {
+                comboTema.setValue("Mode Terang");
+            }
+        }
+
+        if (avatarPreview != null) {
+            avatarPreview.setClip(new Circle(40, 40, 40));
+            if (penggunaAktif.getFotoProfil() != null && !penggunaAktif.getFotoProfil().isBlank()) {
+                try {
+                    avatarPreview.setImage(new Image(penggunaAktif.getFotoProfil(), true));
+                } catch (Exception ignored) {}
+            }
+        }
+
 
         if ("lansia".equalsIgnoreCase(penggunaAktif.getGolonganUsia())) {
             comboGolonganUsia.setValue("Lansia (≥ 60 Tahun)");
@@ -86,6 +122,50 @@ public class ProfilPengaturanController implements AutoCloseable {
             comboGolonganKesibukan.setValue("Di Dalam Rumah");
         } else {
             comboGolonganKesibukan.setValue("Di Luar Rumah");
+        }
+    }
+
+    @FXML
+    public void handlePilihFoto() {
+        access.owner();
+        try {
+            FileChooser chooser = new FileChooser();
+            chooser.setTitle("Pilih Foto Profil (JPG atau PNG, Maks. 2MB)");
+            chooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("File Gambar", "*.jpg", "*.jpeg", "*.png")
+            );
+            File file = chooser.showOpenDialog(profilRoot.getScene() != null ? profilRoot.getScene().getWindow() : null);
+            if (file != null) {
+                if (file.length() > 2 * 1024 * 1024) {
+                    DialogHelper.showWarning(profilRoot, "Ukuran Terlalu Besar", "Ukuran foto maksimal adalah 2 MB.");
+                    return;
+                }
+                byte[] bytes = new byte[(int) file.length()];
+                try (FileInputStream fis = new FileInputStream(file)) {
+                    fis.read(bytes);
+                }
+                String ext = file.getName().toLowerCase().endsWith(".png") ? "png" : "jpeg";
+                fotoProfilData = "data:image/" + ext + ";base64," + Base64.getEncoder().encodeToString(bytes);
+                if (avatarPreview != null) {
+                    avatarPreview.setImage(new Image(new FileInputStream(file)));
+                    avatarPreview.setClip(new Circle(40, 40, 40));
+                }
+                DialogHelper.showSuccess(profilRoot, "Foto Terpilih", "Pratinjau foto profil siap disimpan.");
+            }
+        } catch (Exception e) {
+            DialogHelper.showError(profilRoot, "Gagal Membaca File", "Terjadi kesalahan saat memuat berkas foto: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    public void handleGantiTema() {
+        access.owner();
+        if (comboTema != null && comboTema.getValue() != null) {
+            String pilihan = comboTema.getValue();
+            boolean isGelap = pilihan.contains("Gelap");
+            if (penggunaAktif != null) {
+                penggunaAktif.setTema(isGelap ? "gelap" : "terang");
+            }
         }
     }
 
@@ -122,6 +202,13 @@ public class ProfilPengaturanController implements AutoCloseable {
             penggunaAktif.setWaktuLuangMenit(waktuLuang);
             penggunaAktif.setGolonganUsia(usia);
             penggunaAktif.setGolonganKesibukan(kesibukan);
+            if (fotoProfilData != null) {
+                penggunaAktif.setFotoProfil(fotoProfilData);
+            }
+            if (comboTema != null && comboTema.getValue() != null) {
+                penggunaAktif.setTema(comboTema.getValue().contains("Gelap") ? "gelap" : "terang");
+            }
+
 
             final int waktuPilihan = waktuLuang;
             writes.submit(profilRoot,

@@ -200,7 +200,8 @@ public class CreateAccountController implements AutoCloseable {
             authService.register(nama, email, password, confirmPassword, termsChecked);
 
             // Arahkan ke Onboarding Slide 1
-            navigator.showOnboarding();
+            // Diarahkan ke Login sesuai alur website
+            navigator.showLogin();
         } catch (IllegalStateException e) {
             showInlineError(errEmail, e.getMessage());
             showBannerError(e.getMessage());

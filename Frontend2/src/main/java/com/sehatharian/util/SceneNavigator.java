@@ -157,7 +157,13 @@ public final class SceneNavigator {
         }
     }
 
-    public void showLandingPage() { show(Page.LANDING); }
+    public void showLandingPage() {
+        if (session != null && session.isLoggedIn()) {
+            showMainApp();
+            return;
+        }
+        show(Page.LANDING);
+    }
     public void showLogin() { show(Page.LOGIN); }
     public void showCreateAccount() { show(Page.REGISTER); }
     public void showOnboarding() { show(Page.ONBOARDING); }

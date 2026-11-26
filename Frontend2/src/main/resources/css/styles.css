@@ -9,7 +9,7 @@
    1. GLOBAL ROOT & TYPOGRAPHY
    -------------------------------------------------------------------------- */
 .root {
-    -fx-font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif;
+    -fx-font-family: 'Montserrat', sans-serif;
     -fx-font-size: 13px;
     -fx-background-color: #111827;
     -fx-text-fill: #E5E7EB;
@@ -1984,4 +1984,24 @@
     -fx-border-width: 1px;
     -fx-background-radius: 12px;
     -fx-border-radius: 12px;
+}
+
+
+/* Typography Hierarchy: Montserrat for UI/Body, Gliker / Fredoka for Display/Headings */
+.root, .ui1, .ui2, .light, Label, Button, TextField, PasswordField, ComboBox {
+    -fx-font-family: 'Montserrat', sans-serif;
+}
+
+.page-title, .card-title, .brand-title, .auth-header-title, .section-h1-title,
+.hero-title-main, .hero-brand-title, .heading-gliker, .navbar-brand-label {
+    -fx-font-family: 'Gliker', 'Fredoka', 'Montserrat', sans-serif;
+}
+
+/* Button & Interactive Animations */
+.button, .btn-primary, .btn-secondary, .btn-outline {
+    -fx-cursor: hand;
+}
+.button:hover, .btn-primary:hover, .btn-hero-create:hover, .auth-btn-primary:hover {
+    -fx-scale-x: 1.025;
+    -fx-scale-y: 1.025;
 }

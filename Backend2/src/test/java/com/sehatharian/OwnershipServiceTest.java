@@ -170,7 +170,9 @@ class OwnershipServiceTest {
         assertTrue(result.getRekomendasi().contains("Belum ada catatan aktivitas"));
         assertFalse(result.getRekomendasi().contains("Durasi tidur Anda kurang"));
     }
-    @Test void personalMemoryApisAreNotPublicAndCatalogRemainsGlobal() throws Exception {
+    @Test
+    @SuppressWarnings("deprecation")
+    void personalMemoryApisAreNotPublicAndCatalogRemainsGlobal() throws Exception {
         var allowed=Set.of("getInstance","getAllTantangan","getTantanganById","getTantanganByFilter","getAllRekomendasi","getFilteredRekomendasi");
         for(var method:InMemoryDataStore.class.getDeclaredMethods()) if(java.lang.reflect.Modifier.isPublic(method.getModifiers()))assertTrue(allowed.contains(method.getName()));
         assertFalse(f.tantangan().getAllKatalogTantangan().isEmpty());

@@ -1,6 +1,6 @@
 /* Shared light baseline. Dark styles remain in the original stylesheets. */
 .light {
-    -fx-font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif;
+    -fx-font-family: 'Montserrat', sans-serif;
     -fx-font-size: 13px;
     -fx-background-color: #F7F9FC;
     -fx-text-fill: #203047;
@@ -1668,7 +1668,7 @@
     -sh-danger-border: #7F1D1D;
     -sh-danger-text: #991B1B;
 
-    -fx-font-family: 'Inter', 'Segoe UI', 'Noto Sans', 'DejaVu Sans', -apple-system, sans-serif;
+    -fx-font-family: 'Montserrat', sans-serif;
     -fx-font-size: 13px;
     -fx-base: -sh-surface;
     -fx-background: -sh-bg-main;
@@ -2095,7 +2095,7 @@
 .light .sidebar-scroll > .viewport { -fx-background-color: transparent; }
 .light .sidebar-scroll .sidebar { -fx-min-width: 0; }
 .light .ui1-scroll, .light.ui1-scroll, .light .ui1-scroll > .viewport, .light.ui1-scroll > .viewport { -fx-background-color:#F7F9FC; -fx-padding:0; }
-.light .ui1, .light.ui1 { -fx-background-color:#F7F9FC; -fx-font-family:"SansSerif"; -fx-font-size:14; }
+.light .ui1, .light.ui1 { -fx-background-color:#F7F9FC; -fx-font-family:'Montserrat', sans-serif; -fx-font-size:14; }
 .light .ui1 .label, .light.ui1 .label { -fx-text-fill:#203047; }
 .light .ui1 .ui1-heading, .light.ui1 .ui1-heading { -fx-font-size:19; -fx-font-weight:bold; -fx-text-fill:#122034; }
 .light .ui1 .ui1-title, .light.ui1 .ui1-title { -fx-font-size:14; -fx-font-weight:bold; -fx-text-fill:#203047; }
@@ -2138,7 +2138,7 @@
     -ui-muted: #5C6D80;
     -ui-lime: #22C55E;
     -ui-line: #DBE3EC;
-    -fx-font-family: "SansSerif";
+    -fx-font-family: 'Montserrat', sans-serif;
     -fx-font-size: 14;
     -fx-background-color: -ui-canvas;
     -fx-text-fill: -ui-ink;
@@ -2458,3 +2458,23 @@
 .light .titled-pane > .title { -fx-background-color:#EEF3F8; -fx-padding:12; -fx-text-fill:#203047; }
 .light .titled-pane > .content { -fx-background-color:white; -fx-border-color:#DBE3EC; }
 .light .habit-page .btn-primary { -fx-background-color:#16B87A; -fx-text-fill:white; -fx-background-radius:26; -fx-min-height:48; }
+
+
+/* Typography Hierarchy: Montserrat for UI/Body, Gliker / Fredoka for Display/Headings */
+.root, .ui1, .ui2, .light, Label, Button, TextField, PasswordField, ComboBox {
+    -fx-font-family: 'Montserrat', sans-serif;
+}
+
+.page-title, .card-title, .brand-title, .auth-header-title, .section-h1-title,
+.hero-title-main, .hero-brand-title, .heading-gliker, .navbar-brand-label {
+    -fx-font-family: 'Gliker', 'Fredoka', 'Montserrat', sans-serif;
+}
+
+/* Button & Interactive Animations */
+.button, .btn-primary, .btn-secondary, .btn-outline {
+    -fx-cursor: hand;
+}
+.button:hover, .btn-primary:hover, .btn-hero-create:hover, .auth-btn-primary:hover {
+    -fx-scale-x: 1.025;
+    -fx-scale-y: 1.025;
+}

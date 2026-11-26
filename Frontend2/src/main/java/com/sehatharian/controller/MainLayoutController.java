@@ -21,6 +21,14 @@ import javafx.scene.control.Tooltip;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.geometry.Insets;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.Priority;
+import com.sehatharian.util.FontHelper;
+
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -38,6 +46,7 @@ public class MainLayoutController implements AutoCloseable {
         this.effects = java.util.Objects.requireNonNull(effects);
         this.sounds = effects.forView();
         this.viewGeneration = session.getGeneration();
+        this.notifikasiService = new com.sehatharian.service.NotifikasiService(new com.sehatharian.model.SessionAccess(session));
     }
 
 
@@ -82,6 +91,10 @@ public class MainLayoutController implements AutoCloseable {
     @FXML private Label headerTitleLabel;
     @FXML private Label headerSubtitleLabel;
     @FXML private Label headerDateBadgeLabel;
+    @FXML private Button btnNotifikasi;
+    @FXML private Button btnHeaderProfil;
+    @FXML private Button btnNavNutrisi;
+    private final com.sehatharian.service.NotifikasiService notifikasiService;
 
     @FXML private HBox bannerNotificationBox;
     @FXML private Label bannerNotificationText;
@@ -156,6 +169,63 @@ public class MainLayoutController implements AutoCloseable {
     }
 
     @FXML
+    public void handleBukaNotifikasi() {
+        Dialog<Void> dialog = new Dialog<>();
+        dialog.setTitle("Pemberitahuan & Pengingat");
+        DialogPane pane = dialog.getDialogPane();
+        pane.getButtonTypes().add(ButtonType.CLOSE);
+        pane.setStyle("-fx-background-color: #FFFFFF; -fx-font-family: 'Montserrat', sans-serif;");
+
+        VBox list = new VBox(12);
+        list.setPrefWidth(420);
+        list.setPadding(new Insets(16));
+
+        Label title = new Label("Notifikasi Terbaru");
+        title.setFont(FontHelper.gliker(20));
+        title.setStyle("-fx-text-fill: #162842;");
+        list.getChildren().add(title);
+
+        var items = notifikasiService.getDaftarNotifikasi(session.getUserId());
+        for (var n : items) {
+            VBox card = new VBox(4);
+            card.setStyle("-fx-background-color: " + (n.dibaca() ? "#F8FAFC" : "#F0FDF4") + "; -fx-background-radius: 14; -fx-padding: 12; -fx-border-color: " + (n.dibaca() ? "#E2E8F0" : "#86EFAC") + "; -fx-border-radius: 14;");
+            
+            HBox topRow = new HBox(8);
+            Label lblJudul = new Label(n.judul());
+            lblJudul.setFont(FontHelper.montserratBold(13));
+            lblJudul.setStyle("-fx-text-fill: #162842;");
+            HBox.setHgrow(lblJudul, Priority.ALWAYS);
+
+            Label lblWaktu = new Label(n.waktuTeks());
+            lblWaktu.setFont(FontHelper.montserrat(11));
+            lblWaktu.setStyle("-fx-text-fill: #94A3B8;");
+            topRow.getChildren().addAll(lblJudul, lblWaktu);
+
+            Label lblPesan = new Label(n.pesan());
+            lblPesan.setFont(FontHelper.montserrat(12));
+            lblPesan.setStyle("-fx-text-fill: #475569;");
+            lblPesan.setWrapText(true);
+
+            card.getChildren().addAll(topRow, lblPesan);
+            list.getChildren().add(card);
+        }
+
+        Button btnBaca = new Button("Tandai Semua Sudah Dibaca");
+        btnBaca.setFont(FontHelper.montserratBold(12));
+        btnBaca.setMaxWidth(Double.MAX_VALUE);
+        btnBaca.setStyle("-fx-background-color: #9FE833; -fx-text-fill: #162842; -fx-background-radius: 14; -fx-cursor: hand;");
+        btnBaca.setOnAction(e -> {
+            notifikasiService.tandaiSemuaDibaca(session.getUserId());
+            if (btnNotifikasi != null) btnNotifikasi.setText("🔔 0");
+            dialog.close();
+        });
+        list.getChildren().add(btnBaca);
+
+        pane.setContent(new ScrollPane(list));
+        dialog.showAndWait();
+    }
+
+    @FXML
     public void handleCloseBanner() {
         bannerNotificationBox.setVisible(false);
         bannerNotificationBox.setManaged(false);
@@ -172,7 +242,7 @@ public class MainLayoutController implements AutoCloseable {
 
     private void pasangIkonNavigasi() {
         Object[][] peta = {
-            {btnNavLatihan, "run"}, {btnNavDashboard, "home"}, {btnNavTantangan, "target"}, {btnNavRekomendasi, "bulb"},
+            {btnNavLatihan, "run"}, {btnNavNutrisi, "food"}, {btnNavDashboard, "home"}, {btnNavTantangan, "target"}, {btnNavRekomendasi, "bulb"},
             {btnNavKebiasaan, "habit"}, {btnNavTidur, "moon"}, {btnNavStatistik, "chart"},
             {btnNavEvaluasi, "clipboard"}
         };

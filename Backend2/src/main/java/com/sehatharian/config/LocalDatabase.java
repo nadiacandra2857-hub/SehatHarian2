@@ -17,7 +17,7 @@ public final class LocalDatabase {
     public static synchronized void startIfNeeded() throws IOException {
         String url = DatabaseConfig.getJdbcUrl();
         String os = System.getProperty("os.name").toLowerCase();
-        if (os.contains("win") || !url.startsWith("jdbc:mysql://127.0.0.1:13306/")
+        if (os.contains("win") || !url.startsWith("jdbc:mysql://127.0.0.1:3306/")
                 || DatabaseConfig.testConnection()) {
             return;
         }

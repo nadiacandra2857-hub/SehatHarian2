@@ -68,7 +68,7 @@ public final class InstanceAudioOutput implements AudioOutput {
         String src = api.createPublicFile(getClass().getResource("/sounds/sleep_gentle.wav"));
         try (var input = getClass().getResourceAsStream("/scripts/sleep-audio.js")) {
             if(input == null) throw new IOException("Missing audio controller");
-            api.executeScript(new String(input.readAllBytes(), StandardCharsets.UTF_8)
+            api.js().eval(new String(input.readAllBytes(), StandardCharsets.UTF_8)
                 .replace("__KEY__", token).replace("__CALLBACK__", callback.getName())
                 .replace("__SOURCE__", src).replace("__ENABLED__", Boolean.toString(enabled))
                 .replace("__VOLUME__", Double.toString(volume)));
@@ -93,7 +93,7 @@ public final class InstanceAudioOutput implements AudioOutput {
     private void script(String command) {
         final String token = key;
         dispatch(() -> {
-            try { if (!closed && token.equals(key) && api != null) api.executeScript("window['" + token + "']?." + command); }
+            try { if (!closed && token.equals(key) && api != null) api.js().eval("window['" + token + "']?." + command); }
             catch (RuntimeException failure) { receive("BLOCKED"); }
         });
     }
@@ -113,7 +113,7 @@ public final class InstanceAudioOutput implements AudioOutput {
         // Cleanup deliberately uses the captured old identity even after the token rotates.
         key = newKey(); ready = false; enabled = false;
         api = null; callback = null; status = null; controls = null;
-        dispatch(() -> { if (oldApi != null) try { oldApi.executeScript("window['" + oldKey + "']?.close()"); } catch (RuntimeException ignored) {} });
+        dispatch(() -> { if (oldApi != null) try { oldApi.js().eval("window['" + oldKey + "']?.close()"); } catch (RuntimeException ignored) {} });
         if (!browser) dispatch(desktop::stop);
     }
     @Override public void close() { resetIdentity(); closed = true; dispatch(desktop::close); }

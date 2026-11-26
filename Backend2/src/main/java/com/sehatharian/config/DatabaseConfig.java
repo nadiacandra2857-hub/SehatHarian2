@@ -33,7 +33,7 @@ public class DatabaseConfig {
         }
 
         String host = setting("DB_HOST", "db.host", "127.0.0.1");
-        String port = setting("DB_PORT", "db.port", "13306");
+        String port = setting("DB_PORT", "db.port", "3306");
         String dbName = setting("DB_NAME", "db.name", "sehatharian_db");
         databaseName = dbName;
         username = setting("DB_USER", "db.user", "root");

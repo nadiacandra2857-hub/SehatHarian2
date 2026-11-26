@@ -33,6 +33,18 @@
         <!-- FORM PROFIL PENGGUNA -->
         <VBox styleClass="wellness-card" spacing="16">
             <Label text="Identitas &amp; rutinitas" styleClass="card-title" wrapText="true"/>
+            <!-- FOTO PROFIL & PRATINJAU -->
+            <AdaptiveRow spacing="18" alignment="CENTER_LEFT" style="-fx-background-color: #F8FAFC; -fx-padding: 14; -fx-background-radius: 14; -fx-border-color: #E2E8F0; -fx-border-radius: 14;">
+                <StackPane style="-fx-background-color: #E2E8F0; -fx-background-radius: 40; -fx-min-width: 80; -fx-min-height: 80; -fx-max-width: 80; -fx-max-height: 80;">
+                    <ImageView fx:id="avatarPreview" fitWidth="80" fitHeight="80" preserveRatio="true"/>
+                </StackPane>
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Foto Profil Pengguna" style="-fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-text-fill: #162842;" wrapText="true"/>
+                    <Label text="Format file JPG atau PNG, ukuran maksimal 2 MB." styleClass="form-hint" wrapText="true"/>
+                    <Button text="Pilih Foto Profil" onAction="#handlePilihFoto" style="-fx-background-color: #162842; -fx-text-fill: white; -fx-font-family: 'Montserrat', sans-serif; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 10; -fx-cursor: hand; -fx-padding: 6 14;"/>
+                </VBox>
+            </AdaptiveRow>
+
 
             <AdaptiveRow spacing="18" alignment="TOP_LEFT">
                 <!-- Kolom Kiri Form -->
@@ -67,10 +79,18 @@
                         <ComboBox fx:id="comboGolonganKesibukan" maxWidth="Infinity"/>
                         <Label text="Pekerja di luar rumah (mobilitas tinggi) atau di dalam rumah (WFH / domestik)." styleClass="form-hint" wrapText="true"/>
                     </VBox>
+                    <VBox spacing="4">
+                        <Label text="Tema Website" styleClass="form-label" wrapText="true"/>
+                        <ComboBox fx:id="comboTema" onAction="#handleGantiTema" maxWidth="Infinity"/>
+                        <Label text="Tampilan terang (segar dan cerah) atau tampilan gelap." styleClass="form-hint" wrapText="true"/>
+                    </VBox>
                 </VBox>
             </AdaptiveRow>
 
-            <AdaptiveRow spacing="10" alignment="CENTER_RIGHT" style="-fx-padding: 8 0 0 0;">
+            <AdaptiveRow spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 8 0 0 0;">
+                <Button text="Keluar dari Akun" style="-fx-background-color: #EF4444; -fx-text-fill: white; -fx-font-family: 'Montserrat', sans-serif; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 12; -fx-padding: 9 18; -fx-cursor: hand;" onAction="#handleLogout"/>
+                <Region HBox.hgrow="ALWAYS"/>
+
                 <Button text="↺ Muat Ulang" styleClass="btn-outline" onAction="#handleMuatUlang"/>
                 <Button text="Simpan Perubahan Profil" styleClass="btn-primary, write-command" onAction="#handleSimpanProfil" style="-fx-padding: 9 20;"/>
             </AdaptiveRow>

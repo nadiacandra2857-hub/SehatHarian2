@@ -25,7 +25,6 @@ public class PenggunaService {
     }
 
     public PenggunaService forView(SessionAccess access) {
-        // A scope from another session cannot replace this service's verified identity.
         access.requireSession(session);
         if (access.profile().getId() != session.requireActiveUser().getId()) throw new SecurityException("Data tidak tersedia.");
         PenggunaService view = new PenggunaService(penggunaRepo, session);
@@ -70,6 +69,49 @@ public class PenggunaService {
         return success;
     }
 
+    public boolean updateTema(int id, String tema) {
+        var access = scope();
+        access.owner(id);
+        Pengguna p = session.getActiveUser();
+        if (p != null && p.getId() == id) {
+            p.setTema(tema);
+            access.apply(() -> session.refreshCurrentUser(p));
+            return true;
+        }
+        return false;
+    }
+
+    public boolean updateFotoProfil(int id, String fotoPath) {
+        var access = scope();
+        access.owner(id);
+        Pengguna p = session.getActiveUser();
+        if (p != null && p.getId() == id) {
+            p.setFotoProfil(fotoPath);
+            access.apply(() -> session.refreshCurrentUser(p));
+            return true;
+        }
+        return false;
+    }
+
+    public boolean updateUsernameDanKategori(int id, String newUsername, String golonganKesibukan, String golonganUsia) throws SQLException {
+        var access = scope();
+        access.owner(id);
+        if (newUsername == null || newUsername.trim().length() < 3) {
+            throw new IllegalArgumentException("Username minimal 3 karakter.");
+        }
+        Pengguna p = session.getActiveUser();
+        if (p == null || p.getId() != id) throw new SecurityException("Silakan masuk kembali.");
+        p.setNama(newUsername.trim());
+        if (golonganKesibukan != null) p.setGolonganKesibukan(golonganKesibukan);
+        if (golonganUsia != null) p.setGolonganUsia(golonganUsia);
+
+        boolean success = access.call(() -> penggunaRepo.updatePengguna(p, access));
+        if (success) {
+            access.apply(() -> session.refreshCurrentUser(p));
+        }
+        return success;
+    }
+
     public void simpanOnboarding(int penggunaId, int waktuLuangHours, String waktuLuangLabel,
                                  String jenisAktivitas, String kelompokUmur) throws SQLException {
         var access = scope();
@@ -86,10 +128,9 @@ public class PenggunaService {
             throw new SQLException("Profil belum diperbarui.");
         }
 
-        // Update UserSession
         access.apply(() -> session.completeOnboarding(boundedHours, waktuLuangLabel, jenisAktivitas, kelompokUmur));
     }
-    /** Existing password-write boundary, no new reset/remember-me flow. */
+
     public boolean updatePassword(int id, String newPasswordHash) throws SQLException {
         var access = scope();
         access.owner(id);
@@ -102,7 +143,7 @@ public class PenggunaService {
         }
         return success;
     }
-    /** Ordinary authorized SQL read, not proof of which request wrote the observed values. */
+
     public Pengguna muatProfilTersimpan() throws SQLException {
         var access = scope();
         Pengguna stored = access.row(access.call(() -> penggunaRepo.getById(access.owner(), access)), Pengguna::getId);

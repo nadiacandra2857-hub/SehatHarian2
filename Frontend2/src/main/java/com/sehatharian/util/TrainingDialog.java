@@ -162,6 +162,7 @@ public final class TrainingDialog implements AutoCloseable {
         }));
         ensureStatus();
     }
+    @SuppressWarnings("deprecation")
     private void heartbeat(){
         if(closed||lost||saved||training==null||training.phase()==TrainingSession.Phase.READY)return;
         try{access.owner();}catch(SecurityException e){close();return;}

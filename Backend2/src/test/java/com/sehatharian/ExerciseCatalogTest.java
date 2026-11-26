@@ -27,7 +27,16 @@ class ExerciseCatalogTest {
     }
     @Test void rejectsTraversalAndSymlinkOutsideCatalog()throws Exception {
         var catalog=write(props());assertThrows(java.io.IOException.class,()->catalog.asset("../../a.png"));assertThrows(java.io.IOException.class,()->catalog.asset("https://x/a.png"));
-        Path outside=Files.createTempFile("ui3-outside-",".png");try{Files.createDirectories(dir.resolve("images/flat"));Files.createSymbolicLink(dir.resolve("images/flat/shared.png"),outside);assertThrows(java.io.IOException.class,()->catalog.asset("images/flat/shared.png"));}finally{Files.deleteIfExists(outside);}
+        Path outside=Files.createTempFile("ui3-outside-",".png");
+        try{
+            Files.createDirectories(dir.resolve("images/flat"));
+            try{
+                Files.createSymbolicLink(dir.resolve("images/flat/shared.png"),outside);
+                assertThrows(java.io.IOException.class,()->catalog.asset("images/flat/shared.png"));
+            }catch(java.nio.file.FileSystemException | UnsupportedOperationException e){
+                // Windows non-admin symlink
+            }
+        }finally{Files.deleteIfExists(outside);}
     }
     @Test void rejectsDuplicateIdUnknownEnumMissingInstructionsAndBrokenMetadata()throws Exception {
         for(String key:List.of("exercise.1.id","exercise.1.category","exercise.1.instructions_en","commit")){

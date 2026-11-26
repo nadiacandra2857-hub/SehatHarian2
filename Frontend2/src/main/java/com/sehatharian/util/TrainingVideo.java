@@ -36,7 +36,7 @@ public final class TrainingVideo extends StackPane implements AutoCloseable {
     }
     @Override public void close() {
         if(player!=null){player.stop();player.dispose();player=null;}
-        if(html!=null){if(getScene()!=null)try{WebAPI.getWebAPI(getScene()).executeScript("(()=>{const v=document.getElementById('"+element+"');if(v){v.pause();v.removeAttribute('src');v.load();}})()");}catch(Exception ignored){}
+        if(html!=null){if(getScene()!=null)try{WebAPI.getWebAPI(getScene()).js().eval("(()=>{const v=document.getElementById('"+element+"');if(v){v.pause();v.removeAttribute('src');v.load();}})()");}catch(Exception ignored){}
             html.setContent("");html=null;}
     }
 }

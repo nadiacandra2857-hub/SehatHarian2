@@ -2,6 +2,7 @@ package com.sehatharian.model;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.Period;
 
 public class Pengguna {
     private String role = "user";
@@ -14,6 +15,8 @@ public class Pengguna {
     private String golonganKesibukan; // 'luar_rumah', 'dalam_rumah'
     private int waktuLuangMenit;      // Waktu luang harian (menit)
     private boolean onboardingSelesai;
+    private String fotoProfil;
+    private String tema = "terang";   // 'terang', 'gelap'
     private LocalDateTime createdAt;
 
     public Pengguna() {
@@ -21,16 +24,18 @@ public class Pengguna {
         this.golonganKesibukan = "luar_rumah";
         this.waktuLuangMenit = 30;
         this.onboardingSelesai = false;
+        this.tema = "terang";
     }
 
     public Pengguna(int id, String nama, LocalDate tanggalLahir, String golonganUsia, String golonganKesibukan, int waktuLuangMenit) {
         this.id = id;
         this.nama = nama;
         this.tanggalLahir = tanggalLahir;
-        this.golonganUsia = golonganUsia;
+        this.golonganUsia = golonganUsia != null ? golonganUsia : hitungGolonganUsia(tanggalLahir);
         this.golonganKesibukan = golonganKesibukan;
         this.waktuLuangMenit = waktuLuangMenit;
         this.onboardingSelesai = true;
+        this.tema = "terang";
     }
 
     public Pengguna(int id, String nama, String email, String passwordHash, LocalDate tanggalLahir,
@@ -40,10 +45,17 @@ public class Pengguna {
         this.email = email;
         this.passwordHash = passwordHash;
         this.tanggalLahir = tanggalLahir;
-        this.golonganUsia = golonganUsia;
+        this.golonganUsia = golonganUsia != null ? golonganUsia : hitungGolonganUsia(tanggalLahir);
         this.golonganKesibukan = golonganKesibukan;
         this.waktuLuangMenit = waktuLuangMenit;
         this.onboardingSelesai = onboardingSelesai;
+        this.tema = "terang";
+    }
+
+    public static String hitungGolonganUsia(LocalDate birthDate) {
+        if (birthDate == null) return "dewasa";
+        int age = Period.between(birthDate, LocalDate.now()).getYears();
+        return (age >= 60) ? "lansia" : "dewasa";
     }
 
     public String getRole() { return role; }
@@ -64,7 +76,10 @@ public class Pengguna {
     public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
 
     public LocalDate getTanggalLahir() { return tanggalLahir; }
-    public void setTanggalLahir(LocalDate tanggalLahir) { this.tanggalLahir = tanggalLahir; }
+    public void setTanggalLahir(LocalDate tanggalLahir) {
+        this.tanggalLahir = tanggalLahir;
+        this.golonganUsia = hitungGolonganUsia(tanggalLahir);
+    }
 
     public String getGolonganUsia() { return golonganUsia; }
     public void setGolonganUsia(String golonganUsia) { this.golonganUsia = golonganUsia; }
@@ -77,6 +92,12 @@ public class Pengguna {
 
     public boolean isOnboardingSelesai() { return onboardingSelesai; }
     public void setOnboardingSelesai(boolean onboardingSelesai) { this.onboardingSelesai = onboardingSelesai; }
+
+    public String getFotoProfil() { return fotoProfil; }
+    public void setFotoProfil(String fotoProfil) { this.fotoProfil = fotoProfil; }
+
+    public String getTema() { return tema; }
+    public void setTema(String tema) { this.tema = tema != null ? tema : "terang"; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }

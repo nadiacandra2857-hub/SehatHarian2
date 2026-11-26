@@ -3,6 +3,6 @@
 subprojects {
     repositories {
         mavenCentral()
-        maven { url "https://sandec.jfrog.io/artifactory/repo" }
+        maven { url = "https://sandec.jfrog.io/artifactory/repo" }
     }
 }

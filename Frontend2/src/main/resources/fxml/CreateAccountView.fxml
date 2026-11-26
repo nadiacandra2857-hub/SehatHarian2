@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.sehatharian.util.EditorialImage?>
-<?import com.sehatharian.util.WellnessArt?>
 <?import javafx.geometry.Insets?>
 <?import javafx.geometry.Pos?>
 <?import javafx.scene.control.Button?>
@@ -10,116 +8,146 @@
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <ScrollPane fx:id="authRoot" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.sehatharian.controller.CreateAccountController"
-            stylesheets="@../css/styles.css, @../css/sehat-theme.css, @../css/ui2.css"
+            stylesheets="@../css/styles.css, @../css/dashboard.css, @../css/sehat-theme.css"
             fitToWidth="true" fitToHeight="true"
-            styleClass="auth-page-root, ui2"
-            prefWidth="1080.0" prefHeight="780.0" minWidth="0">
+            style="-fx-background-color: #FFFFFF;"
+            prefWidth="1280.0" prefHeight="880.0">
 
-    <HBox styleClass="auth-split-root">
-        <!-- Panel hero kiri (disembunyikan otomatis pada jendela sempit / layar ponsel) -->
-        <VBox fx:id="authHeroPane" styleClass="auth-hero-pane" prefWidth="560" minWidth="480" maxWidth="600" alignment="CENTER_LEFT">
-            <Label text="SehatHarian" styleClass="brand-title" style="-fx-font-size: 20px;" wrapText="true"/>
-            <Label text="Mulai Perjalanan Sehatmu Hari Ini" styleClass="auth-hero-title" wrapText="true"/>
-            <Label text="Daftar sekali, lalu sesuaikan tantangan dan rekomendasi dengan rutinitasmu." styleClass="auth-hero-sub" wrapText="true"/>
-            <WellnessArt category="routine" prefHeight="240" maxHeight="240"/>
+    <HBox alignment="CENTER" spacing="50.0" style="-fx-background-color: #FFFFFF; -fx-padding: 30 50 30 50;">
 
+        <!-- Left Column: Hero Image & Back to Landing Page -->
+        <VBox fx:id="authHeroPane" alignment="TOP_LEFT" spacing="16.0" prefWidth="540.0" maxWidth="600.0" HBox.hgrow="NEVER">
+            <!-- Back to Landing Link -->
+            <Button text="← Back to Landing Page" onAction="#handleBackToLanding"
+                    style="-fx-background-color: transparent; -fx-text-fill: #162842; -fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 4 0 4 0;"/>
+
+            <!-- Rounded Illustration Card -->
+            <StackPane style="-fx-background-radius: 28px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 24, 0, 0, 8); -fx-background-color: #F1F5F9;">
+                <ImageView fx:id="registerHeroImageView" fitWidth="520.0" fitHeight="660.0" preserveRatio="true">
+                    <image>
+                        <Image url="@../images/gambar1.jpg"/>
+                    </image>
+                </ImageView>
+            </StackPane>
         </VBox>
 
-        <StackPane alignment="CENTER" HBox.hgrow="ALWAYS" styleClass="auth-form-pane">
-        <VBox alignment="CENTER" spacing="16.0" maxWidth="480.0">
+        <!-- Right Column: Sign Up Form -->
+        <VBox alignment="CENTER" spacing="16.0" maxWidth="450.0" HBox.hgrow="ALWAYS" style="-fx-padding: 10 10 10 10;">
 
-            <!-- Top Back to Landing link -->
-            <HBox alignment="CENTER_LEFT" maxWidth="480.0">
-                <Button text="← Kembali ke Beranda" styleClass="landing-nav-link" onAction="#handleBackToLanding"/>
+            <!-- Brand Logo -->
+            <ImageView fx:id="brandLogoView" fitWidth="160.0" fitHeight="60.0" preserveRatio="true">
+                <image>
+                    <Image url="@../images/LogoSehatHarian.png"/>
+                </image>
+            </ImageView>
+
+            <!-- Headline SIGN UP in Gliker Font -->
+            <VBox alignment="CENTER" spacing="4.0">
+                <Label text="SIGN UP" wrapText="true"
+                       style="-fx-font-family: 'Gliker', 'Fredoka', 'Montserrat', sans-serif; -fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #162842;"/>
+                <Label text="Daftar untuk memulai tantangan sehat harianmu" wrapText="true"
+                       style="-fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 13px; -fx-text-fill: #64748B;"/>
+            </VBox>
+
+            <!-- Top Error Banner -->
+            <HBox fx:id="errorBannerBox" spacing="8.0" alignment="CENTER_LEFT" visible="false" managed="false"
+                  style="-fx-background-color: #FEF2F2; -fx-border-color: #EF4444; -fx-border-radius: 12px; -fx-background-radius: 12px; -fx-padding: 8 12 8 12;">
+                <Label fx:id="errorBannerLabel" text="Pesan kesalahan validasi" wrapText="true"
+                       style="-fx-text-fill: #B91C1C; -fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 12px; -fx-font-weight: bold;"/>
             </HBox>
 
-            <!-- Main Register Card -->
-            <VBox styleClass="auth-card" spacing="16.0">
-                <!-- Brand Header -->
-                <VBox spacing="6.0" alignment="CENTER">
-                    <ImageView fx:id="brandLogoView" fitWidth="44.0" fitHeight="44.0" preserveRatio="true"/>
-                    <Label text="Buat Akun SehatHarian" styleClass="auth-header-title" wrapText="true"/>
-                    <Label text="Mulai langkah kecil untuk kebiasaan hidup sehat yang berkelanjutan" styleClass="auth-header-subtitle" wrapText="true"/>
+            <!-- Form Fields -->
+            <VBox spacing="10.0" maxWidth="430.0">
+
+                <!-- Username Field -->
+                <VBox spacing="4.0">
+                    <Label text="Username"
+                           style="-fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                    <TextField fx:id="txtNama" promptText="misal: nadia_candra" prefHeight="42.0"
+                               style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 12px; -fx-background-radius: 12px; -fx-padding: 0 14 0 14; -fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 13.5px;"/>
+                    <Label fx:id="errNama" visible="false" managed="false" wrapText="true"
+                           style="-fx-text-fill: #EF4444; -fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 11px;"/>
                 </VBox>
 
-                <!-- Top Error Banner -->
-                <HBox fx:id="errorBannerBox" styleClass="auth-error-banner" spacing="8.0" alignment="CENTER_LEFT" visible="false" managed="false">
-                    <Label fx:id="errorBannerLabel" text="Pesan kesalahan validasi" styleClass="auth-error-text" wrapText="true"/>
-                </HBox>
-
-                <!-- Form Fields -->
-                <VBox spacing="11.0">
-                    <!-- Nama Lengkap -->
-                    <VBox spacing="4.0">
-                        <Label text="Nama Lengkap" styleClass="auth-input-label" wrapText="true"/>
-                        <TextField fx:id="txtNama" promptText="misal: Nadia Ayu Candra" styleClass="auth-text-field" prefHeight="38.0"/>
-                        <Label fx:id="errNama" styleClass="auth-inline-error" visible="false" managed="false" wrapText="true"/>
-                    </VBox>
-
-                    <!-- Email -->
-                    <VBox spacing="4.0">
-                        <Label text="Alamat Email" styleClass="auth-input-label" wrapText="true"/>
-                        <TextField fx:id="txtEmail" promptText="misal: nadia@sehatharian.id" styleClass="auth-text-field" prefHeight="38.0"/>
-                        <Label fx:id="errEmail" styleClass="auth-inline-error" visible="false" managed="false" wrapText="true"/>
-                    </VBox>
-
-                    <!-- Password -->
-                    <VBox spacing="4.0">
-                        <Label text="Kata Sandi (Minimal 6 Karakter)" styleClass="auth-input-label" wrapText="true"/>
-                        <HBox spacing="8.0" alignment="CENTER_LEFT">
-                            <StackPane HBox.hgrow="ALWAYS">
-                                <PasswordField fx:id="txtPassword" promptText="Buat kata sandi aman" styleClass="auth-text-field" prefHeight="38.0"/>
-                                <TextField fx:id="txtPasswordVisible" promptText="Buat kata sandi aman" styleClass="auth-text-field" prefHeight="38.0" visible="false" managed="false"/>
-                            </StackPane>
-                            <Button fx:id="btnTogglePassword" text="Lihat" styleClass="auth-btn-toggle-eye" onAction="#handleTogglePassword" prefHeight="38.0" minWidth="65.0"/>
-                        </HBox>
-                        <Label fx:id="errPassword" styleClass="auth-inline-error" visible="false" managed="false" wrapText="true"/>
-                    </VBox>
-
-                    <!-- Konfirmasi Password -->
-                    <VBox spacing="4.0">
-                        <Label text="Konfirmasi Kata Sandi" styleClass="auth-input-label" wrapText="true"/>
-                        <HBox spacing="8.0" alignment="CENTER_LEFT">
-                            <StackPane HBox.hgrow="ALWAYS">
-                                <PasswordField fx:id="txtConfirmPassword" promptText="Ulangi kata sandi" styleClass="auth-text-field" prefHeight="38.0"/>
-                                <TextField fx:id="txtConfirmPasswordVisible" promptText="Ulangi kata sandi" styleClass="auth-text-field" prefHeight="38.0" visible="false" managed="false"/>
-                            </StackPane>
-                            <Button fx:id="btnToggleConfirmPassword" text="Lihat" styleClass="auth-btn-toggle-eye" onAction="#handleToggleConfirmPassword" prefHeight="38.0" minWidth="65.0"/>
-                        </HBox>
-                        <Label fx:id="errConfirmPassword" styleClass="auth-inline-error" visible="false" managed="false" wrapText="true"/>
-                    </VBox>
-
-                    <!-- Terms & Conditions Checkbox -->
-                    <VBox spacing="3.0" style="-fx-padding: 4 0 0 0;">
-                        <CheckBox fx:id="chkTerms" text="Saya menyetujui Syarat &amp; Ketentuan serta Kebijakan Privasi"
-                                  wrapText="true"/>
-                        <Label fx:id="errTerms" styleClass="auth-inline-error" visible="false" managed="false" wrapText="true"/>
-                    </VBox>
+                <!-- Email Field -->
+                <VBox spacing="4.0">
+                    <Label text="Email"
+                           style="-fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                    <TextField fx:id="txtEmail" promptText="misal: nadia@sehatharian.id" prefHeight="42.0"
+                               style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 12px; -fx-background-radius: 12px; -fx-padding: 0 14 0 14; -fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 13.5px;"/>
+                    <Label fx:id="errEmail" visible="false" managed="false" wrapText="true"
+                           style="-fx-text-fill: #EF4444; -fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 11px;"/>
                 </VBox>
 
-                <!-- Action Button -->
-                <VBox spacing="12.0" style="-fx-padding: 4 0 0 0;">
-                    <Button fx:id="btnRegister" text="Buat akun" styleClass="auth-btn-primary" onAction="#handleRegister" maxWidth="Infinity" prefHeight="42.0"/>
-
-                    <HBox alignment="CENTER" spacing="6.0">
-                        <Label text="Sudah memiliki akun?" style="-fx-font-size: 12.5px; -fx-text-fill: #9CA3AF;" wrapText="true"/>
-                        <Button text="Masuk" onAction="#handleGoToLogin" styleClass="auth-link"/>
+                <!-- Password Field -->
+                <VBox spacing="4.0">
+                    <Label text="Create Password"
+                           style="-fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                    <HBox spacing="8.0" alignment="CENTER_LEFT">
+                        <StackPane HBox.hgrow="ALWAYS">
+                            <PasswordField fx:id="txtPassword" promptText="Buat kata sandi aman" prefHeight="42.0"
+                                           style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 12px; -fx-background-radius: 12px; -fx-padding: 0 14 0 14; -fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 13.5px;"/>
+                            <TextField fx:id="txtPasswordVisible" promptText="Buat kata sandi aman" prefHeight="42.0" visible="false" managed="false"
+                                       style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 12px; -fx-background-radius: 12px; -fx-padding: 0 14 0 14; -fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 13.5px;"/>
+                        </StackPane>
+                        <Button fx:id="btnTogglePassword" text="Lihat" onAction="#handleTogglePassword" prefHeight="42.0" minWidth="68.0"
+                                style="-fx-background-color: #F1F5F9; -fx-border-color: #E2E8F0; -fx-border-radius: 12px; -fx-background-radius: 12px; -fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 12px; -fx-font-weight: bold; -fx-cursor: hand;"/>
                     </HBox>
+                    <Label fx:id="errPassword" visible="false" managed="false" wrapText="true"
+                           style="-fx-text-fill: #EF4444; -fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 11px;"/>
                 </VBox>
 
+                <!-- Confirm Password Field -->
+                <VBox spacing="4.0">
+                    <Label text="Confirm Password"
+                           style="-fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                    <HBox spacing="8.0" alignment="CENTER_LEFT">
+                        <StackPane HBox.hgrow="ALWAYS">
+                            <PasswordField fx:id="txtConfirmPassword" promptText="Ulangi kata sandi" prefHeight="42.0"
+                                           style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 12px; -fx-background-radius: 12px; -fx-padding: 0 14 0 14; -fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 13.5px;"/>
+                            <TextField fx:id="txtConfirmPasswordVisible" promptText="Ulangi kata sandi" prefHeight="42.0" visible="false" managed="false"
+                                       style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 12px; -fx-background-radius: 12px; -fx-padding: 0 14 0 14; -fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 13.5px;"/>
+                        </StackPane>
+                        <Button fx:id="btnToggleConfirmPassword" text="Lihat" onAction="#handleToggleConfirmPassword" prefHeight="42.0" minWidth="68.0"
+                                style="-fx-background-color: #F1F5F9; -fx-border-color: #E2E8F0; -fx-border-radius: 12px; -fx-background-radius: 12px; -fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 12px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                    </HBox>
+                    <Label fx:id="errConfirmPassword" visible="false" managed="false" wrapText="true"
+                           style="-fx-text-fill: #EF4444; -fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 11px;"/>
+                </VBox>
+
+                <!-- Terms & Conditions Checkbox -->
+                <VBox spacing="2.0" style="-fx-padding: 4 0 0 0;">
+                    <CheckBox fx:id="chkTerms" text="Saya menyetujui Syarat &amp; Ketentuan serta Kebijakan Privasi" wrapText="true"
+                              style="-fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 12px; -fx-text-fill: #475569;"/>
+                    <Label fx:id="errTerms" visible="false" managed="false" wrapText="true"
+                           style="-fx-text-fill: #EF4444; -fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 11px;"/>
+                </VBox>
 
             </VBox>
+
+            <!-- Create Account Button (Vibrant Lime #9FE833) -->
+            <Button fx:id="btnRegister" text="Create Account" onAction="#handleRegister" maxWidth="430.0" prefHeight="48.0"
+                    style="-fx-background-color: #9FE833; -fx-text-fill: #162842; -fx-font-family: 'Gliker', 'Fredoka', 'Montserrat', sans-serif; -fx-font-size: 17px; -fx-font-weight: bold; -fx-background-radius: 14px; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(159,232,51,0.35), 14, 0, 0, 4);"/>
+
+            <!-- Link to Login -->
+            <HBox alignment="CENTER" spacing="6.0" style="-fx-padding: 4 0 0 0;">
+                <Label text="Sudah Memiliki Akun?"
+                       style="-fx-font-family: 'Montserrat', sans-serif; -fx-font-size: 13px; -fx-text-fill: #64748B;"/>
+                <Button text="LOGIN" onAction="#handleGoToLogin"
+                        style="-fx-background-color: transparent; -fx-text-fill: #162842; -fx-font-family: 'Montserrat', sans-serif; -fx-font-weight: bold; -fx-font-size: 13.5px; -fx-cursor: hand; -fx-padding: 0;"/>
+            </HBox>
+
         </VBox>
-    </StackPane>
-        </HBox>
+
+    </HBox>
 
 </ScrollPane>
